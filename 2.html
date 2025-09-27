@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Замовлення книги</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0 1rem;
+      background-color: #f9f9f9;
+    }
+    header, footer {
+      background-color: #004080;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    form.order-form {
+      flex: 2;
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    form.order-form label {
+      display: block;
+      margin-top: 1rem;
+    }
+    form.order-form input, form.order-form select, form.order-form textarea {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.3rem;
+    }
+    form.order-form button {
+      margin-top: 1.5rem;
+      padding: 0.7rem 1.5rem;
+      background-color: #004080;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    aside {
+      flex: 1;
+      background: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    aside img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+    }
+    footer {
+      margin-top: 2rem;
+    }
+    .error-message {
+      color: red;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Замовлення книги</h1>
+    <nav role="navigation" aria-label="Меню книгарні">
+      <ul>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="contacts.html">Контакти</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <form class="order-form">
+      <label for="name">Ім’я:</label>
+      <input type="text" id="name" name="name" required minlength="2" aria-describedby="name-error" aria-required="true" />
+      <span id="name-error" class="error-message" aria-live="polite">Введіть ім’я</span>
+
+      <label for="surname">Прізвище:</label>
+      <input type="text" id="surname" name="surname" required minlength="2" aria-describedby="surname-error" aria-required="true" />
+      <span id="surname-error" class="error-message" aria-live="polite">Введіть прізвище</span>
+
+      <label for="phone">Телефон:</label>
+      <input type="tel" id="phone" name="phone" required pattern="\+380[0-9]{9}" aria-describedby="tel-error" aria-required="true" />
+      <span id="tel-error" class="error-message" aria-live="polite">Формат: +380XXXXXXXXX</span>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required aria-describedby="email-error" aria-required="true" />
+      <span id="email-error" class="error-message" aria-live="polite">Введіть коректну email-адресу</span>
+
+      <label for="region">Область:</label>
+      <select id="region" name="region" required aria-required="true">
+        <option value="">Оберіть область</option>
+        <option value="kyivska">Київська</option>
+        <option value="lvivska">Львівська</option>
+        <option value="odeska">Одеська</option>
+      </select>
+
+      <label for="city">Місто:</label>
+      <select id="city" name="city" required aria-required="true">
+        <option value="">Оберіть місто</option>
+        <option value="kyiv">Київ</option>
+        <option value="lviv">Львів</option>
+        <option value="odesa">Одеса</option>
+      </select>
+
+      <p>Доставка:</p>
+      <label><input type="radio" name="delivery" value="courier" required aria-required="true" /> Кур’єр</label>
+      <label><input type="radio" name="delivery" value="post" required aria-required="true" /> Пошта</label>
+
+      <p>Оплата:</p>
+      <label><input type="radio" name="payment" value="card" required aria-required="true" /> Картка</label>
+      <label><input type="radio" name="payment" value="cash" required aria-required="true" /> Готівка</label>
+
+      <label>
+        <input type="checkbox" required aria-label="Ознайомлений з умовами" aria-required="true" />
+        Я ознайомлений з умовами
+      </label>
+
+      <button type="submit" aria-label="Оформити замовлення">Оформити</button>
+    </form>
+
+    <aside>
+      <h2>1984</h2>
+      <img src="1984-cover.jpg" alt="Обкладинка книги">
+      <p><strong>Ціна:</strong> 250 грн</p>
+      <p><strong>Статус:</strong> В наявності</p>
+      <p><strong>Гарантія:</strong> 14 днів на повернення</p>
+      <p><strong>Постачальник:</strong> Видавництво X</p>
+    </aside>
+  </main>
+
+  <footer>
+    © 2025 Книгарня
+  </footer>
+
+</body>
+</html>
+
